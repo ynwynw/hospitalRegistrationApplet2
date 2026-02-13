@@ -1,0 +1,9 @@
+{
+  "usingComponents": {
+    "com-video": "/component/com-video/com-video",
+    "com-popup": "/component/com-popup/com-popup"
+  },
+  "navigationBarTitleText": "医生",
+  "navigationBarBackgroundColor":"#069888",
+  "navigationBarTextStyle": "white"
+}

@@ -1,0 +1,141 @@
+<view class="detail-container">
+<view class="content"   bind:tap="authTap">
+
+
+
+
+<swiper indicator-dots="{{true}}" autoplay="{{true}}" interval="{{5000}}" class="swiper" vertical="{{false}}" interval="{{5000}}" duration="{{500}}"  indicator-color='#06988830'   indicator-active-color="#069888"   autoplay="{{true}}"  circular="{{true}}">
+<swiper-item class="swiper-item"  wx:for="{{picture}}"   wx:key="{{index}}">
+    <image src="{{baseURL+item}}" mode="aspectFit"   class="swiper-img"></image>
+    <view   wx:if="$conf.menu.flag"  class="swiper-title">{{item.title}}</view>
+</swiper-item>
+</swiper>
+
+
+
+
+
+
+
+
+
+
+
+<view class="detail-box">
+
+
+<view class="detail-item-box" >
+<view class="detail-item-label">医生姓名：</view>
+<view class="detail-item-text">{{detailList.yishengxingming}}</view>
+</view>
+<view class="detail-detail-img-box">
+<view class="detail-item-label">照片：</view>
+<image class="detail-detail-img-img" wx:if="{{detailList.zhaopian}}"  src="{{baseURL+picture[0]}}"></image>
+</view>
+    <!-- ${column.loginUser}, xingbie,下-->
+<view class="detail-item-box" >
+<view class="detail-item-label">性别：</view>
+<view class="detail-item-text">{{detailList.xingbie}}</view>
+</view>
+
+
+    <!-- ${column.loginUser}, keshi,下-->
+<view class="detail-item-box" >
+<view class="detail-item-label">科室：</view>
+<view class="detail-item-text">{{detailList.keshi}}</view>
+</view>
+
+
+    <!-- ${column.loginUser}, guahaofei,普-->
+<view class="detail-item-box" >
+<view class="detail-item-label">挂号费：</view>
+<view class="detail-item-text">{{detailList.guahaofei}}</view>
+</view>
+
+
+    <!-- ${column.loginUser}, jiuzhendidian,普-->
+<view class="detail-item-box" >
+<view class="detail-item-label">就诊地点：</view>
+<view class="detail-item-text">{{detailList.jiuzhendidian}}</view>
+</view>
+
+
+    <!-- ${column.loginUser}, menzhenleixing,普-->
+<view class="detail-item-box" >
+<view class="detail-item-label">门诊类型：</view>
+<view class="detail-item-text">{{detailList.menzhenleixing}}</view>
+</view>
+
+
+    <!-- ${column.loginUser}, keyuyueshijian,下多-->
+<view class="detail-item-box" >
+<view class="detail-item-label">可预约时间：</view>
+<view class="detail-item-text">{{detailList.keyuyueshijian}}</view>
+</view>
+
+
+    <!-- ${column.loginUser}, lianxidianhua,普-->
+<view class="detail-item-box" >
+<view class="detail-item-label">联系电话：</view>
+<view class="detail-item-text">{{detailList.lianxidianhua}}</view>
+</view>
+
+
+<view class="detail-item-box" >
+<view class="detail-item-label">专业领域：</view>
+<view class="detail-item-text">{{detailList.zhuanyelingyu}}</view>
+</view>
+
+
+
+
+<view class="detail-item-box">
+<view class="detail-item-label">工作经验</view>
+<view class="detail-item-text">{{detailList.gongzuojingyan}}</view>
+</view>
+<view  class="detail-item-box">
+<view class="detail-item-label">审核状态：</view>
+<view wx:if="{{detailList.sfsh=='是'}}" class="text" class="detail-item-text">通过</view>
+<view wx:if="{{detailList.sfsh=='否'}}" class="text" class="detail-item-text">不通过</view>
+<view wx:if="{{detailList.sfsh=='待审核'}}" class="text" class="detail-item-text">待审核</view>
+</view>
+<view class="detail-item-box">
+<view class="detail-item-label">回复内容</view>
+<view class="detail-item-text">{{detailList.shhf}}</view>
+</view>
+
+
+
+
+
+
+
+
+
+</view>
+
+
+
+
+
+
+
+
+<view class="operate-box">
+<button  class="common-btn"  wx:if="{{yuyueguahaoShow}}"
+     data-info="yuyueguahao,'是','',''" bind:tap="onAcrossTap" >
+预约挂号
+</button>
+    <button  class="common-btn"  wx:if="{{!yuyueguahaoShow}}"
+             data-info="yuyueguahao,'是','',''" bind:tap="onAcrossTap" >
+        预约挂号
+    </button>
+
+
+    
+
+
+</view>
+
+</view>
+</view>

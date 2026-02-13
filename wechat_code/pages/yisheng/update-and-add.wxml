@@ -1,0 +1,155 @@
+
+<view class="update-container">
+ <view class="content">
+     <view class="form-box">
+
+    <view class="item-box">
+        <view class="item-label">医生账号</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.yishengzhanghao==true}}"  placeholder="医生账号" model:value="{{yishengzhanghao}}" />
+    </view>
+
+
+    <view class="item-box">
+        <view class="item-label">医生密码</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.yishengmima==true}}"  placeholder="医生密码" model:value="{{yishengmima}}" />
+    </view>
+
+
+    <view class="item-box">
+        <view class="item-label">医生姓名</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.yishengxingming==true}}"  placeholder="医生姓名" model:value="{{yishengxingming}}" />
+    </view>
+
+<view class="item-box"    bindtap="uploadzhaopian">
+    <view   class="item-label">照片</view>
+    <image  src="{{zhaopianPath?zhaopianPath:imgIcon}}" mode="aspectFill"  class="item-img"></image>
+</view>
+<view class="item-box">
+<view class="item-label" >性别</view>
+<picker   class="down-item-picker"     bindchange="xingbieChange" value="{{xingbieIndex}}"  range="{{xingbieList}}">
+    <view class="down-item-picker-text">
+        {{xingbieIndex||xingbieIndex==0?xingbieList[xingbieIndex]:"请选择性别"}}
+    </view>
+</picker>
+</view>
+<view class="item-box">
+<view class="item-label" >科室</view>
+<picker   class="down-item-picker"     bindchange="keshiChange" value="{{keshiIndex}}"  range="{{keshiList}}">
+    <view class="down-item-picker-text">
+        {{keshiIndex||keshiIndex==0?keshiList[keshiIndex]:"请选择科室"}}
+    </view>
+</picker>
+</view>
+
+    <view class="item-box">
+        <view class="item-label">挂号费</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="true"  placeholder="挂号费" model:value="{{guahaofei}}" />
+    </view>
+
+
+    <view class="item-box">
+        <view class="item-label">就诊地点</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="true"  placeholder="就诊地点" model:value="{{jiuzhendidian}}" />
+    </view>
+
+
+    <view class="item-box">
+        <view class="item-label">门诊类型</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="true"  placeholder="门诊类型" model:value="{{menzhenleixing}}" />
+    </view>
+
+    <view class="item-box" wx:if="{{tableName=='${table.tableName}'}}" >
+        <text  class="item-label" bindtap="keyuyueshijianShow">可预约时间</text>
+        <view  class="down-item-picker">
+            <com-manySel class="down-item-picker-text" parentList="{{keyuyueshijianList}}" showValue="{{keyuyueshijianShow}}" bind:acceptChild="keyuyueshijianacceptChild">
+            </com-manySel>
+        </view>
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">联系电话</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="true"  placeholder="联系电话" model:value="{{lianxidianhua}}" />
+    </view>
+
+
+    <view class="item-box">
+        <view class="item-label">专业领域</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="true"  placeholder="专业领域" model:value="{{zhuanyelingyu}}" />
+    </view>
+
+<view class="item-box"  >
+    <view class="item-label">工作经验</view>
+
+    <textarea model:value="{{gongzuojingyan}}" placeholder="工作经验"    disabled="true"   data-info="{{gongzuojingyan}}" maxlength="300" id="gongzuojingyan"></textarea>
+</view>
+
+     </view>
+
+
+     <view class="btn-box">
+
+
+
+  <button     class="submit-btn" bindtap="submit">提交</button>
+     </view>
+
+
+    </view>
+
+</view>

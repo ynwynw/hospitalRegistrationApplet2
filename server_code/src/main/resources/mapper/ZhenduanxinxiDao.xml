@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.cl.dao.ZhenduanxinxiDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.cl.entity.ZhenduanxinxiEntity" id="zhenduanxinxiMap">
+        <result property="yuyuebianhao" column="yuyuebianhao"/>
+        <result property="yishengzhanghao" column="yishengzhanghao"/>
+        <result property="yishengxingming" column="yishengxingming"/>
+        <result property="yonghuzhanghao" column="yonghuzhanghao"/>
+        <result property="yonghuxingming" column="yonghuxingming"/>
+        <result property="jiwangbingshi" column="jiwangbingshi"/>
+        <result property="zhenduanwenti" column="zhenduanwenti"/>
+        <result property="zhiliaofangan" column="zhiliaofangan"/>
+        <result property="jiuzhenxiangqing" column="jiuzhenxiangqing"/>
+        <result property="yaopinxinxi" column="yaopinxinxi"/>
+        <result property="yizhu" column="yizhu"/>
+        <result property="feiyongmingxi" column="feiyongmingxi"/>
+        <result property="jiuzhenshijian" column="jiuzhenshijian"/>
+        <result property="ispay" column="ispay"/>
+    </resultMap>
+
+    <select id="selectListView"
+		resultType="com.cl.entity.view.ZhenduanxinxiView" >
+
+		SELECT  zhenduanxinxi.* FROM zhenduanxinxi  zhenduanxinxi 	        
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.cl.entity.view.ZhenduanxinxiView" >
+		SELECT * FROM zhenduanxinxi  zhenduanxinxi <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+
+</mapper>

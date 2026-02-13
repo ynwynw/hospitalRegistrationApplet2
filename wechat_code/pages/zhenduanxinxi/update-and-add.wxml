@@ -1,0 +1,129 @@
+
+<view class="update-container">
+ <view class="content">
+     <view class="form-box">
+
+    <view class="item-box">
+        <view class="item-label">预约编号</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.yuyuebianhao==true}}"  placeholder="预约编号" model:value="{{yuyuebianhao}}" />
+    </view>
+
+
+    <view class="item-box">
+        <view class="item-label">医生账号</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.yishengzhanghao==true}}"  placeholder="医生账号" model:value="{{yishengzhanghao}}" />
+    </view>
+
+
+    <view class="item-box">
+        <view class="item-label">医生姓名</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.yishengxingming==true}}"  placeholder="医生姓名" model:value="{{yishengxingming}}" />
+    </view>
+
+
+    <view class="item-box">
+        <view class="item-label">用户账号</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.yonghuzhanghao==true}}"  placeholder="用户账号" model:value="{{yonghuzhanghao}}" />
+    </view>
+
+
+    <view class="item-box">
+        <view class="item-label">用户姓名</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.yonghuxingming==true}}"  placeholder="用户姓名" model:value="{{yonghuxingming}}" />
+    </view>
+
+    <com-edit></com-edit>
+    <com-edit></com-edit>
+
+    <view class="item-box">
+        <view class="item-label">费用明细</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.feiyongmingxi==true}}"  placeholder="费用明细" model:value="{{feiyongmingxi}}" />
+    </view>
+
+    <view class="item-box"  >
+        <view class="item-label">就诊时间</view>
+        <view class="down-item-picker"  bindtap="onjiuzhenshijianTap">
+            <view class="down-item-picker-text">         {{jiuzhenshijian}}</view>
+        </view>
+    </view>
+    <com-date isShowPicker="{{showjiuzhenshijian}}" bind:dateHandler="jiuzhenshijianTap"></com-date>
+<view class="item-box"  >
+    <view class="item-label">诊断问题</view>
+
+    <textarea model:value="{{zhenduanwenti}}" placeholder="诊断问题"     data-info="{{zhenduanwenti}}" maxlength="300" id="zhenduanwenti"></textarea>
+</view>
+
+<view class="item-box"  >
+    <view class="item-label">治疗方案</view>
+
+    <textarea model:value="{{zhiliaofangan}}" placeholder="治疗方案"     data-info="{{zhiliaofangan}}" maxlength="300" id="zhiliaofangan"></textarea>
+</view>
+
+<view class="item-box"  >
+    <view class="item-label">药品信息</view>
+
+    <textarea model:value="{{yaopinxinxi}}" placeholder="药品信息"     data-info="{{yaopinxinxi}}" maxlength="300" id="yaopinxinxi"></textarea>
+</view>
+
+<view class="item-box"  >
+    <view class="item-label">医嘱</view>
+
+    <textarea model:value="{{yizhu}}" placeholder="医嘱"     data-info="{{yizhu}}" maxlength="300" id="yizhu"></textarea>
+</view>
+
+     </view>
+
+
+     <view class="btn-box">
+
+
+
+  <button     class="submit-btn" bindtap="submit">提交</button>
+     </view>
+
+
+    </view>
+
+</view>

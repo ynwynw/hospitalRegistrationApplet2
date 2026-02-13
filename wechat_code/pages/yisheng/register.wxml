@@ -1,0 +1,40 @@
+<view class="register-container">
+<view class="content">
+<view class="avatar-box">
+<image class="avatar" src="http://localhost:8080/hospitalRegistrationApplet/file/7856ba26477849ea828f481fa2773a95.jpg" mode="aspectFit" />
+</view>
+<view class="box">
+<input type="text" placeholder="医生账号" model:value="{{yishengzhanghao}}"  />
+</view>
+<view class="box">
+    <input type="password" placeholder="请输入医生密码"     model:value="{{yishengmima}}" />
+</view>
+<view class="box">
+<input type="password" placeholder="请确认医生密码"     model:value="{{yishengmima2}}"/>
+</view>
+    <view class="box">
+        <input type="text" placeholder="医生姓名" model:value="{{yishengxingming}}" />
+    </view>
+<view  class="box"    >
+    照片
+    <image class="upload-img"   bindtap="zhaopianTap"   src="{{tempPathzhaopian}}" mode="aspectFill"></image>
+
+</view>
+<view class="item-box" >
+<picker mode="selector" range="{{xingbieList}}" value="{{xingbieIndex}}" bindchange="xingbieChange">
+    <input type="text" placeholder="性别"  value="{{xingbieList[xingbieIndex]}}" />
+</picker>
+</view>
+<view class="item-box" >
+<picker mode="selector" range="{{keshiList}}" value="{{keshiIndex}}" bindchange="keshiChange">
+    <input type="text" placeholder="科室"  value="{{keshiList[keshiIndex]}}" />
+</picker>
+</view>
+    <view class="box">
+        <input type="text" bindtap="shhfTap" disabled="true" value="回复内容" />
+    </view>
+        <textarea     style="width: calc(100% - 20px); border: 1px solid #ECECEC;padding: 10px;" value="{{shhf}}" bindinput="shhfInput"></textarea>
+    <button class="register-btn" bindtap="register">注册</button>
+
+</view>
+</view>

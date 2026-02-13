@@ -1,0 +1,166 @@
+<view class="detail-container">
+<view class="content"   bind:tap="authTap">
+
+
+
+
+<swiper indicator-dots="{{true}}" autoplay="{{true}}" interval="{{5000}}" class="swiper" vertical="{{false}}" interval="{{5000}}" duration="{{500}}"  indicator-color='#06988830'   indicator-active-color="#069888"   autoplay="{{true}}"  circular="{{true}}">
+<swiper-item class="swiper-item"  wx:for="{{picture}}"   wx:key="{{index}}">
+    <image src="{{baseURL+item}}" mode="aspectFit"   class="swiper-img"></image>
+    <view   wx:if="$conf.menu.flag"  class="swiper-title">{{item.title}}</view>
+</swiper-item>
+</swiper>
+
+
+
+
+
+
+
+
+
+
+
+
+<view class="detail-box">
+
+
+    <!-- ${column.loginUser}, yuyuebianhao,普-->
+<view class="detail-item-box" >
+<view class="detail-item-label">预约编号：</view>
+<view class="detail-item-text">{{detailList.yuyuebianhao}}</view>
+</view>
+
+
+    <!-- ${column.loginUser}, yishengzhanghao,普-->
+<view class="detail-item-box" >
+<view class="detail-item-label">医生账号：</view>
+<view class="detail-item-text">{{detailList.yishengzhanghao}}</view>
+</view>
+
+
+<view class="detail-item-box" >
+<view class="detail-item-label">医生姓名：</view>
+<view class="detail-item-text">{{detailList.yishengxingming}}</view>
+</view>
+<view class="detail-detail-img-box">
+<view class="detail-item-label">照片：</view>
+<image class="detail-detail-img-img" wx:if="{{detailList.zhaopian}}"  src="{{baseURL+picture[0]}}"></image>
+</view>
+    <!-- ${column.loginUser}, keshi,普-->
+<view class="detail-item-box" >
+<view class="detail-item-label">科室：</view>
+<view class="detail-item-text">{{detailList.keshi}}</view>
+</view>
+
+
+<view class="detail-item-box" >
+<view class="detail-item-label">可预约日期：</view>
+<view class="detail-item-text">{{detailList.keyuyueriqi}}</view>
+</view>
+    <!-- ${column.loginUser}, guahaofei,普-->
+<view class="detail-item-box" >
+<view class="detail-item-label">挂号费：</view>
+<view class="detail-item-text">{{detailList.guahaofei}}</view>
+</view>
+
+
+<view class="detail-item-box" >
+<view class="detail-item-label">预约时间：</view>
+<view class="detail-item-text">{{detailList.addtime}}</view>
+</view>
+<view class="detail-item-box" >
+<view class="detail-item-label">就诊状态：</view>
+<view class="detail-item-text">{{detailList.jiuzhenzhuangtai}}</view>
+</view>
+    <!-- ${column.loginUser}, yonghuzhanghao,普-->
+<view class="detail-item-box" >
+<view class="detail-item-label">用户账号：</view>
+<view class="detail-item-text">{{detailList.yonghuzhanghao}}</view>
+</view>
+
+
+    <!-- ${column.loginUser}, yonghuxingming,普-->
+<view class="detail-item-box" >
+<view class="detail-item-label">用户姓名：</view>
+<view class="detail-item-text">{{detailList.yonghuxingming}}</view>
+</view>
+
+
+    <!-- ${column.loginUser}, shoujihaoma,普-->
+<view class="detail-item-box" >
+<view class="detail-item-label">手机号码：</view>
+<view class="detail-item-text">{{detailList.shoujihaoma}}</view>
+</view>
+
+
+    <!-- ${column.loginUser}, yuyuezhuangtai,下-->
+<view class="detail-item-box" >
+<view class="detail-item-label">预约状态：</view>
+<view class="detail-item-text">{{detailList.yuyuezhuangtai}}</view>
+</view>
+
+
+
+
+
+
+<view  class="detail-item-box">
+<view class="detail-item-label">审核状态：</view>
+<view wx:if="{{detailList.sfsh=='是'}}" class="text" class="detail-item-text">通过</view>
+<view wx:if="{{detailList.sfsh=='否'}}" class="text" class="detail-item-text">不通过</view>
+<view wx:if="{{detailList.sfsh=='待审核'}}" class="text" class="detail-item-text">待审核</view>
+</view>
+<view class="detail-item-box">
+<view class="detail-item-label">回复内容</view>
+<view class="detail-item-text">{{detailList.shhf}}</view>
+</view>
+
+
+
+
+
+
+
+
+
+</view>
+
+
+
+
+
+
+
+
+<view class="operate-box">
+<button  class="common-btn"  wx:if="{{zhenduanxinxiShow}}"
+     data-info="zhenduanxinxi,'是','jiuzhenzhuangtai','已就诊',jiuzhenzhuangtaiCrossSelect[0]" bind:tap="onAcrossTap" >
+医生就诊
+</button>
+    <button  class="common-btn"  wx:if="{{!zhenduanxinxiShow}}"
+             data-info="zhenduanxinxi,'是','jiuzhenzhuangtai','已就诊',jiuzhenzhuangtaiCrossSelect[0]" bind:tap="onAcrossTap" >
+        医生就诊
+    </button>
+<button  class="common-btn"  wx:if="{{quxiaoyuyueShow}}"
+     data-info="quxiaoyuyue,'是','yuyuezhuangtai','已取消',yuyuezhuangtaiCrossSelect[0]" bind:tap="onAcrossTap" >
+取消预约
+</button>
+    <button  class="common-btn"  wx:if="{{!quxiaoyuyueShow}}"
+             data-info="quxiaoyuyue,'是','yuyuezhuangtai','已取消',yuyuezhuangtaiCrossSelect[0]" bind:tap="onAcrossTap" >
+        取消预约
+    </button>
+<button class="pay" bind:tap="onPayTap" wx:if="{{detailList.ispay=='支付'}}">支付</button>
+<button class="pay" bind:tap="onPayTap" wx:if="{{detailList.ispay=='未支付'}}">支付</button>
+<button class="pay"  wx:if="{{detailList.ispay=='已支付'}}">已支付</button>
+
+
+
+
+    
+
+
+</view>
+
+</view>
+</view>
